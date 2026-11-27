@@ -74,7 +74,6 @@ mod web {
             let _ = session.execute("file.newSample", &json!({}));
         }
         let mut app = DesignApp::new(session, services);
-        app.set_startup_update_check(false);
         let target = if dark { "dark" } else { "light" };
         let _ = app.run("window.brightness", json!({ "brightness": target }));
         host_bridge::attach_ctx(&bridge, ctx, &app);
@@ -193,18 +192,26 @@ mod web {
             }
             let target = self.app.session.active().map(|d| d.uid);
             for file in dropped {
-                let Some(bytes) = file.bytes.as_ref().map(|b| b.to_vec()) else {
-                    continue;
-                };
-                let name = if file.name.is_empty() { "dropped".to_string() } else { file.name };
-                push_imported(
-                    &self.inbox,
-                    ImportRequest { purpose: "drop".to_string(), target, wanted: Vec::new() },
-                    name,
-                    bytes,
-                );
+                let inbox = self.inbox.clone();
+                let ctx_c = ctx.clone();
+                let name = egui::DroppedFile::path(file.as_ref())
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or("dropped")
+                    .to_string();
+                wasm_bindgen_futures::spawn_local(async move {
+                    if let Ok(bytes) = egui::DroppedFile::bytes_async(file.as_ref()).await {
+                        push_imported(
+                            &inbox,
+                            ImportRequest { purpose: "drop".to_string(), target, wanted: Vec::new() },
+                            name,
+                            bytes,
+                        );
+                        ctx_c.request_repaint();
+                    }
+                });
             }
-            ctx.request_repaint();
         }
 
         fn sync_dirty_event(&mut self) {
