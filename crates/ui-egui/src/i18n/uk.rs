@@ -1,5 +1,5 @@
 //! Ukrainian interface translations; publishing terms are reviewed in context.
-//! Common phrases are adapted from the MIT OR Apache-2.0 ArtCraft sibling catalogs
+//! Common phrases are adapted from the MIT OR Apache-2.0 Fogbreak sibling catalogs
 //! (VectorCraft, PhotoCraft, WordCraft and DeckCraft); see ASSETS.md for pinned sources.
 pub(super) const TABLE: &[(&str, &str)] = &[
     ("Fewer Options", "Менше параметрів"),
@@ -724,8 +724,8 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Sample Color (Eyedropper)", "Узяти колір (піпетка)"),
     ("Apply Condition", "Застосувати умову"),
     ("Apply Parent to Pages…", "Застосувати шаблон до сторінок…"),
-    ("ArtCraft App Page…", "Сторінка програми ArtCraft…"),
-    ("ArtCraft Website…", "Вебсайт ArtCraft…"),
+    ("Fogbreak App Page…", "Сторінка програми Fogbreak…"),
+    ("Fogbreak Website…", "Вебсайт Fogbreak…"),
     ("Attributes", "Атрибути"),
     ("Bevel and Emboss", "Скіс і рельєф"),
     ("Buttons", "Кнопки"),
@@ -856,7 +856,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Convert Variable to Text", "Перетворити змінну на текст"),
     ("Inspect Document", "Перевірити документ"),
     ("Interface Color Theme", "Колірна тема інтерфейсу"),
-    ("Join the ArtCraft Discord…", "Приєднатися до Discord ArtCraft…"),
+    ("Join the Fogbreak Discord…", "Приєднатися до Discord Fogbreak…"),
     ("Last Object Below", "Останній об’єкт нижче"),
     ("Library Contents", "Вміст бібліотеки"),
     ("Library Items", "Елементи бібліотеки"),
@@ -1188,11 +1188,11 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Hyphens and Dashes", "Дефіси та тире"),
     ("Interactive", "Інтерактивність"),
     ("Invert", "Інвертувати"),
-    ("Join the ArtCraft community", "Приєднатися до спільноти ArtCraft"),
+    ("Join the Fogbreak community", "Приєднатися до спільноти Fogbreak"),
     ("Keyboard Increments", "Кроки переміщення клавішами"),
     ("Liquid guides", "Напрямні гнучкого макета"),
     ("Markers", "Маркери"),
-    ("More ArtCraft apps", "Інші програми ArtCraft"),
+    ("More Fogbreak apps", "Інші програми Fogbreak"),
     ("Nested Line Styles", "Вкладені стилі рядків"),
     ("Nested Styles", "Вкладені стилі"),
     ("No articles: exports follow page order.", "Немає статей: експорт дотримується порядку сторінок."),
@@ -1224,7 +1224,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Page Numbering", "Нумерація сторінок"),
     ("Page layout for print and screen — fast, open and scriptable.", "Верстка для друку й екрана — швидка, відкрита, зі сценаріями."),
     ("Page · PPI", "Сторінка · PPI"),
-    ("Part of the ArtCraft suite of open creative tools.", "Частина набору відкритих творчих інструментів ArtCraft."),
+    ("Part of the Fogbreak suite of open creative tools.", "Частина набору відкритих творчих інструментів Fogbreak."),
     ("Pasteboard Options", "Параметри монтажного столу"),
     ("Paths", "Контури"),
     ("Place the insertion point in a table, or create one.", "Установіть курсор у таблиці або створіть її."),
@@ -1279,7 +1279,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("[No Group]", "[Без групи]"),
     ("[None]", "[Немає]"),
     ("[None] — choose a colour on the ramp.", "[Немає] — виберіть колір на шкалі."),
-    ("discord.gg/artcraft — help, feedback and show-and-tell", "discord.gg/artcraft — допомога, відгуки та обмін роботами"),
+    ("fogbreak.io — help, feedback and show-and-tell", "fogbreak.io — допомога, відгуки та обмін роботами"),
     ("⌥-click clears overrides", "⌥-клацання скидає перевизначення"),
     ("Alt-click clears overrides", "Alt-клацання скидає перевизначення"),
     ("Apply \"{name}\", Clear Overrides", "Застосувати «{name}», скинути перевизначення"),
