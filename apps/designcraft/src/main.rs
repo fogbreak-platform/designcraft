@@ -255,16 +255,7 @@ fn services() -> Services {
 /// The window, Dock, taskbar and Alt-Tab icon. macOS gets Apple's icon grid (transparent margin);
 /// elsewhere the full tile. Regenerate with `packaging/icons.sh`.
 fn app_icon() -> Option<egui::IconData> {
-    // The Nightly keeps the artwork on its deeper field, so a dock or window list shows the channel.
-    #[cfg(target_os = "macos")]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/designcraft-macos-512.png");
-    #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = if designcraft_ui_egui::channel::is_nightly() {
-        include_bytes!("../../../assets/app-icon/designcraft-nightly.png")
-    } else {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.designcraft.png")
-    };
-    eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
+    None
 }
 
 /// The control port from `--control <port>` or `DESIGNCRAFT_CONTROL_PORT` (`source`); a value that
@@ -309,11 +300,11 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 /// A Nightly launch that is refused before the window: say why where the user looks.
 #[allow(clippy::disallowed_types, reason = "native refusal before any window exists")]
 fn report_launch_profile_error(error: &str) {
-    eprintln!("DesignCraft launch profile: {error}");
+    eprintln!("Fogbreak Design launch profile: {error}");
     if refusal_dialog(build_flavor::COMPILED, desktop_session(), cfg!(target_os = "macos")) {
         // Before any window exists, so this is not the in-frame dialog clippy.toml forbids.
         let _ = rfd::MessageDialog::new()
-            .set_title("DesignCraft Nightly")
+            .set_title("Fogbreak Design Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -594,7 +585,7 @@ fn main() -> std::process::ExitCode {
                         // A processor chosen by `WGPU_POWER_PREF` can be the one that can't show the window.
                         let hint = if chosen_gpu { " (without WGPU_POWER_PREF it uses the one that drives your display)" } else { "" };
                         restarted = Some(format!(
-                            "The graphics processor tried first couldn't show the window, so DesignCraft started again on {} ({:?}, {:?}){hint}.",
+                            "The graphics processor tried first couldn't show the window, so Fogbreak Design started again on {} ({:?}, {:?}){hint}.",
                             info.name.trim(),
                             info.backend,
                             info.device_type
@@ -608,7 +599,7 @@ fn main() -> std::process::ExitCode {
                 let mut app = DesignApp::new(session, services());
                 if nightly {
                     // Installed and updated by the Launcher: never check the stable feed from here.
-                    app.set_updates_managed(Some("ArtCraft Launcher"));
+                    app.set_updates_managed(Some("Fogbreak Launcher"));
                 } else {
                     app.set_startup_update_check(true);
                 }
@@ -627,9 +618,9 @@ fn main() -> std::process::ExitCode {
                 // Last, so the interruption is the line the user reads. Showing it is also what
                 // lets this session clear the record instead of passing it on.
                 if unclean_notice_shown {
-                    app.status("DesignCraft Nightly did not close cleanly last time. Recovered documents are listed below.");
+                    app.status("Fogbreak Design Nightly did not close cleanly last time. Recovered documents are listed below.");
                 } else if session_unavailable && nightly {
-                    log::warn!("another DesignCraft Nightly holds this profile's session record");
+                    log::warn!("another Fogbreak Design Nightly holds this profile's session record");
                 }
                 app.integrated_titlebar = cfg!(target_os = "macos");
                 app.custom_titlebar = cfg!(target_os = "windows");
@@ -679,7 +670,7 @@ fn main() -> std::process::ExitCode {
     match gpu::finish(run, &startup) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            log::error!("DesignCraft stopped: {e}");
+            log::error!("Fogbreak Design stopped: {e}");
             std::process::ExitCode::FAILURE
         }
     }

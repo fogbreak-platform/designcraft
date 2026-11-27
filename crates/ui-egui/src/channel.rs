@@ -8,11 +8,11 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU8, Ordering};
 
 /// The stable `.desktop` file name, hicolor icon name and Windows identity.
-pub const APP_ID: &str = "ai.storyteller.designcraft";
-/// The nightly package, bundle and Launcher identity (`ai.storyteller.designcraft.nightly`).
-pub const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.designcraft.nightly";
+pub const APP_ID: &str = "io.fogbreak.design";
+/// The nightly package, bundle and Launcher identity (`io.fogbreak.design.nightly`).
+pub const NIGHTLY_PACKAGE_ID: &str = "io.fogbreak.design.nightly";
 /// The nightly window/Wayland app id and Windows AUMID; deliberately not the package id.
-pub const NIGHTLY_APP_ID: &str = "ai.storyteller.designcraft.nightly-v1";
+pub const NIGHTLY_APP_ID: &str = "io.fogbreak.design.nightly-v1";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Channel {
@@ -36,8 +36,8 @@ impl Channel {
     /// The name About, captions and dialogs show.
     pub fn name(self) -> &'static str {
         match self {
-            Self::Stable => "DesignCraft",
-            Self::NightlyV1 => "DesignCraft Nightly",
+            Self::Stable => "Fogbreak Design",
+            Self::NightlyV1 => "Fogbreak Design Nightly",
         }
     }
 }
@@ -104,7 +104,7 @@ mod tests {
     #[test]
     fn the_default_is_the_stable_identity() {
         assert_eq!(current(), Channel::Stable, "the web build and tests never select a channel");
-        assert_eq!(name(), "DesignCraft");
+        assert_eq!(name(), "Fogbreak Design");
         assert_eq!(version(), env!("CARGO_PKG_VERSION"));
         assert_eq!(commit(), None);
     }
@@ -114,7 +114,7 @@ mod tests {
         assert_ne!(Channel::NightlyV1.app_id(), Channel::Stable.app_id());
         assert_ne!(NIGHTLY_PACKAGE_ID, NIGHTLY_APP_ID);
         assert_eq!(Channel::Stable.app_id(), APP_ID);
-        assert_eq!(Channel::NightlyV1.name(), "DesignCraft Nightly");
+        assert_eq!(Channel::NightlyV1.name(), "Fogbreak Design Nightly");
         assert!(Channel::NightlyV1.is_nightly() && !Channel::Stable.is_nightly());
     }
 }

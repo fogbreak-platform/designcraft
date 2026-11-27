@@ -1,0 +1,52 @@
+[package]
+name = "fogbreak-design"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fogbreak Design — page layout and desktop publishing studio WebGPU/WASM host"
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "fogbreak-design"
+path = "src/main.rs"
+
+[dependencies]
+designcraft-engine = { workspace = true }
+designcraft-format = { workspace = true }
+designcraft-render = { workspace = true }
+designcraft-ui-egui = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+web-time = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rfd = { workspace = true }
+form_urlencoded = "1.2"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Blob",
+    "BlobPropertyBag",
+    "CustomEvent",
+    "CustomEventInit",
+    "Document",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "Location",
+    "MediaQueryList",
+    "Storage",
+    "Url",
+    "UrlSearchParams",
+    "Window",
+] }

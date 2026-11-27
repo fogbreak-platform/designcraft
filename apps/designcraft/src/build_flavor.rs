@@ -18,8 +18,8 @@ pub const STABLE_VERSION_LINE: &str = concat!("designcraft ", env!("CARGO_PKG_VE
 
 pub fn require_profile(flavor: BuildFlavor, profile: &Profile) -> Result<(), String> {
     match (flavor, profile.is_nightly()) {
-        (BuildFlavor::NightlyV1, false) => Err("Open DesignCraft Nightly from ArtCraft Launcher".into()),
-        (BuildFlavor::Stable, true) => Err("This is a stable DesignCraft build; nightly-v1 requires the nightly build".into()),
+        (BuildFlavor::NightlyV1, false) => Err("Open Fogbreak Design Nightly from Fogbreak Launcher".into()),
+        (BuildFlavor::Stable, true) => Err("This is a stable Fogbreak Design build; nightly-v1 requires the nightly build".into()),
         _ => Ok(()),
     }
 }
@@ -56,7 +56,7 @@ mod tests {
     fn nightly_build_without_a_profile_is_refused_before_startup() {
         let started = std::cell::Cell::new(false);
         let result = require_profile(BuildFlavor::NightlyV1, &Profile::Stable).map(|()| started.set(true));
-        assert!(result.unwrap_err().contains("ArtCraft Launcher"));
+        assert!(result.unwrap_err().contains("Fogbreak Launcher"));
         assert!(!started.get());
     }
 

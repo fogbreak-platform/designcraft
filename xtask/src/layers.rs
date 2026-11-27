@@ -55,6 +55,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("designcraft", Class::Exempt),
     ("cli", Class::Exempt),
     ("web", Class::Exempt),
+    ("fogbreak-design", Class::Exempt),
     ("xtask", Class::Exempt),
 ];
 

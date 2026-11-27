@@ -139,7 +139,7 @@ pub(crate) fn show(app: &mut DesignApp, ctx: &egui::Context) {
             && app.updates_rt.managed_window_open
         {
             let mut open = true;
-            let title = crate::i18n::tr(&app.ui.language, "DesignCraft Updates");
+            let title = crate::i18n::tr(&app.ui.language, "Fogbreak Design Updates");
             let ok_label = crate::i18n::tr(&app.ui.language, "OK");
             egui::Window::new(title)
                 .open(&mut open)
@@ -184,7 +184,7 @@ pub(crate) fn show(app: &mut DesignApp, ctx: &egui::Context) {
     #[cfg(target_arch = "wasm32")]
     if app.updates_rt.manual_window_open {
         let mut open = true;
-        let title = crate::i18n::tr(&app.ui.language, "DesignCraft Updates");
+        let title = crate::i18n::tr(&app.ui.language, "Fogbreak Design Updates");
         let ok_label = crate::i18n::tr(&app.ui.language, "OK");
         egui::Window::new(title)
             .open(&mut open)
@@ -215,7 +215,7 @@ mod tests {
     fn a_managed_copy_never_checks_and_explains_who_updates_it() {
         let mut app = DesignApp::new(Session::new(), Default::default());
         app.set_startup_update_check(true);
-        app.set_updates_managed(Some("ArtCraft Launcher"));
+        app.set_updates_managed(Some("Fogbreak Launcher"));
         assert!(app.updates_managed());
         check(&mut app).unwrap();
         assert!(app.updates_rt.managed_window_open, "Help ▸ Check for Updates explains the Launcher");
@@ -272,8 +272,8 @@ mod tests {
         let release = craft_update::Release {
             tag: "v99.0.0".into(),
             version: craft_update::parse_version("99.0.0"),
-            name: "DesignCraft 99.0.0".into(),
-            html_url: "https://github.com/storytold/designcraft/releases/tag/v99.0.0".into(),
+            name: "Fogbreak Design 99.0.0".into(),
+            html_url: "https://github.com/fogbreak-platform/fogbreak-design/releases/tag/v99.0.0".into(),
             ..Default::default()
         };
         offer_and_wait(&mut app.updates_rt.updater, release);

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "apps/*", "xtask"]
+members = ["crates/*", "apps/*", "xtask", "fogbreak-overlay"]
 default-members = ["crates/*", "apps/designcraft", "apps/designcraft-cli", "xtask"]
 
 [workspace.package]
@@ -8,7 +8,7 @@ version = "0.21.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/designcraft"
+repository = "https://github.com/fogbreak-platform/fogbreak-design"
 
 [workspace.dependencies]
 # Shared RFC 4648 encoding; document decoding policies remain local.
